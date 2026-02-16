@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Барбершоп | Стиль и мужественность</title>
+    <!-- Подключаем шрифт Google Fonts для современного вида -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок (версия 6 бесплатная) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== ОБНУЛЕНИЕ И ПЕРЕМЕННЫЕ ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0A0A0A;      /* Глубокий черный */
+            --bg-card: #141414;       /* Темно-серый для карточек */
+            --accent-gold: #C9A959;   /* Благородное золото */
+            --accent-gold-light: #D4B778;
+            --text-light: #FFFFFF;
+            --text-gray: #A0A0A0;
+            --border-gray: #2A2A2A;
+            --font-main: 'Inter', sans-serif;
+            --font-headers: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== ТИПОГРАФИКА ===== */
+        h1, h2, h3, h4 {
+            font-family: var(--font-headers);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-subtitle {
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== КНОПКИ ===== */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(201, 169, 89, 0.3);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--accent-gold);
+            color: var(--text-light);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+        }
+
+        /* ===== ШАПКА (HEADER) ===== */
+        header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gray);
+            z-index: 1000;
+            padding: 20px 0;
+        }
+
+        .header-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: var(--font-headers);
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 2px;
+        }
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1rem;
+        }
+
+        .nav-menu a:hover {
+            color: var(--accent-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--accent-gold);
+        }
+
+        /* ===== ГЕРОЙ (ПЕРВЫЙ ЭКРАН) ===== */
+        .hero {
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(10,10,10,0.9), rgba(10,10,10,0.7)), url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+            max-width: 500px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* ===== УСЛУГИ ===== */
+        .services {
+            padding: 100px 0;
+            background-color: var(--bg-dark);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            padding: 40px 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-gray);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-top: 20px;
+        }
+
+        /* ===== О НАС ===== */
+        .about {
+            padding: 100px 0;
+            background-color: var(--bg-card);
+        }
+
+        .about-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid var(--border-gray);
+        }
+
+        .about-content h2 {
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 5px;
+        }
+
+        /* ===== КОМАНДА ===== */
+        .team {
+            padding: 100px 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .team-card {
+            text-align: center;
+        }
+
+        .team-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid var(--border-gray);
+            transition: transform 0.3s;
+        }
+
+        .team-card:hover .team-image {
+            transform: scale(1.02);
+        }
+
+        .team-card h4 {
+            margin: 15px 0 5px;
+            font-size: 1.3rem;
+        }
+
+        .team-role {
+            color: var(--accent-gold);
+            font-weight: 500;
+        }
+
+        /* ===== ПОРТФОЛИО ===== */
+        .portfolio {
+            padding: 100px 0;
+            background-color: var(--bg-card);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .portfolio-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            height: 250px;
+        }
+
+        .portfolio-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .portfolio-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            transform: translateY(0);
+        }
+
+        /* ===== ОТЗЫВЫ ===== */
+        .testimonials {
+            padding: 100px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid var(--border-gray);
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 5rem;
+            color: var(--accent-gold);
+            opacity: 0.3;
+            font-family: serif;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            border: 2px solid var(--accent-gold);
+        }
+
+        /* ===== ЗАПИСЬ (CTA) ===== */
+        .booking {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--bg-dark), var(--bg-card)), url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+            text-align: center;
+        }
+
+        .booking h2 {
+            font-size: 3rem;
+        }
+
+        .booking p {
+            max-width: 600px;
+            margin: 20px auto 40px;
+            color: var(--text-gray);
+        }
+
+        .booking-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .booking-form input,
+        .booking-form select {
+            padding: 15px 20px;
+            background-color: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-gray);
+            border-radius: 4px;
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        .booking-form input:focus,
+        .booking-form select:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        .booking-form button {
+            width: 100%;
+        }
+
+        /* ===== КОНТАКТЫ ===== */
+        .contact {
+            padding: 100px 0;
+            background-color: var(--bg-card);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            min-width: 40px;
+        }
+
+        .contact-map {
+            height: 300px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-gray);
+            border-radius: 8px;
+        }
+
+        /* ===== ПОДВАЛ ===== */
+        footer {
+            padding: 50px 0;
+            border-top: 1px solid var(--border-gray);
+            text-align: center;
+            color: var(--text-gray);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        /* ===== АДАПТИВНОСТЬ ===== */
+        @media (max-width: 992px) {
+            h2 { font-size: 2rem; }
+            .hero h1 { font-size: 3rem; }
+            .about-wrapper,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background-color: var(--bg-dark);
+                flex-direction: column;
+                padding: 30px;
+                gap: 20px;
+                border-bottom: 1px solid var(--border-gray);
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: all 0.3s;
+                pointer-events: none;
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                text-align: center;
+            }
+
+            .booking h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .services-grid,
+            .team-grid,
+            .portfolio-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ШАПКА САЙТА -->
+    <header>
+        <div class="container header-wrapper">
+            <a href="#" class="logo">БАРБЕР<span>ШОП</span></a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#team">Мастера</a></li>
+                <li><a href="#portfolio">Работы</a></li>
+                <li><a href="#testimonials">Отзывы</a></li>
+                <li><a href="#contact">Контакты</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="section-subtitle">MEN'S GROOMING</span>
+                <h1>Искусство мужских стрижек</h1>
+                <p>Более 10 лет создаем стильные образы для настоящих мужчин. Атмосфера брутальности и профессионализма.</p>
+                <div class="hero-buttons">
+                    <a href="#booking" class="btn btn-primary">Записаться онлайн</a>
+                    <a href="#services" class="btn btn-outline">Наши услуги</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- УСЛУГИ И ЦЕНЫ -->
+    <section class="services" id="services">
+        <div class="container">
+            <span class="section-subtitle">ЧТО МЫ ПРЕДЛАГАЕМ</span>
+            <h2>Услуги и цены</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-cut"></i></div>
+                    <h3>Мужская стрижка</h3>
+                    <p>Классическая или модельная стрижка с мытьем головы и укладкой.</p>
+                    <div class="service-price">от 1500 ?</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-razor"></i></div>
+                    <h3>Бритье опасной бритвой</h3>
+                    <p>Королевское бритье с компрессами и средствами премиум-класса.</p>
+                    <div class="service-price">от 2000 ?</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-beard"></i></div>
+                    <h3>Моделирование бороды</h3>
+                    <p>Стрижка и коррекция бороды, усов, бакенбардов.</p>
+                    <div class="service-price">от 1200 ?</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-spray-can"></i></div>
+                    <h3>Укладка</h3>
+                    <p>Профессиональная укладка средствами премиум-брендов.</p>
+                    <div class="service-price">от 800 ?</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-child"></i></div>
+                    <h3>Детская стрижка</h3>
+                    <p>Стрижка для юных джентльменов (до 12 лет).</p>
+                    <div class="service-price">от 1200 ?</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-crown"></i></div>
+                    <h3>Королевский набор</h3>
+                    <p>Стрижка + бритье + уход за лицом в одной программе.</p>
+                    <div class="service-price">от 3000 ?</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О НАС -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Интерьер барбершопа">
+                </div>
+                <div class="about-content">
+                    <span class="section-subtitle">НАША ИСТОРИЯ</span>
+                    <h2>Больше чем просто стрижка</h2>
+                    <p>Мы создали пространство, где каждый мужчина чувствует себя уверенно и комфортно. Наши мастера — профессионалы с опытом работы от 5 лет, регулярно повышающие квалификацию в лучших школах мира.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h3>10+</h3>
+                            <p>Лет опыта</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>5000+</h3>
+                            <p>Довольных клиентов</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>6</h3>
+                            <p>Мастеров</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>24/7</h3>
+                            <p>Дух брутальности</p>
+                        </div>
+                    </div>
+                    <a href="#booking" class="btn btn-primary">Записаться к мастеру</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОМАНДА -->
+    <section class="team" id="team">
+        <div class="container">
+            <span class="section-subtitle">НАШИ МАСТЕРА</span>
+            <h2>Команда профессионалов</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Алексей" class="team-image">
+                    <h4>Алексей Соколов</h4>
+                    <p class="team-role">Топ-барбер, 8 лет опыта</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Дмитрий" class="team-image">
+                    <h4>Дмитрий Иванов</h4>
+                    <p class="team-role">Специалист по бороде</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Михаил" class="team-image">
+                    <h4>Михаил Петров</h4>
+                    <p class="team-role">Барбер-стилист</p>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Артем" class="team-image">
+                    <h4>Артем Сидоров</h4>
+                    <p class="team-role">Мастер опасной бритвы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОРТФОЛИО -->
+    <section class="portfolio" id="portfolio">
+        <div class="container">
+            <span class="section-subtitle">НАШИ РАБОТЫ</span>
+            <h2>Портфолио</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1622287162716-f311baa1a7b3?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Стрижка 1">
+                    <div class="portfolio-overlay">
+                        <h4>Классическая стрижка</h4>
+                        <p>Мастер: Алексей</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Стрижка 2">
+                    <div class="portfolio-overlay">
+                        <h4>Моделирование бороды</h4>
+                        <p>Мастер: Дмитрий</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Стрижка 3">
+                    <div class="portfolio-overlay">
+                        <h4>Бритье опасной бритвой</h4>
+                        <p>Мастер: Артем</p>
+                    </div>
+                </div>
+                <div class="portfolio-item">
+                    <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80" alt="Стрижка 4">
+                    <div class="portfolio-overlay">
+                        <h4>Молодежная стрижка</h4>
+                        <p>Мастер: Михаил</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ОТЗЫВЫ -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <span class="section-subtitle">КЛИЕНТЫ О НАС</span>
+            <h2>Отзывы</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p>Лучший барбершоп в городе! Алексей сделал идеальную стрижку, учёл все пожелания. Атмосфера на высоте, чувствуешь себя настоящим джентльменом.</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Иван" class="author-avatar">
+                        <div>
+                            <h4>Иван Петров</h4>
+                            <p style="color: var(--text-gray);">Постоянный клиент</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>Очень понравилось бритьё опасной бритвой. Профессионально, с использованием качественной косметики. Обязательно вернусь!</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Сергей" class="author-avatar">
+                        <div>
+                            <h4>Сергей Иванов</h4>
+                            <p style="color: var(--text-gray);">Клиент</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p>Отличное место, чтобы привести себя в порядок. Приятная музыка, предлагают виски или кофе. Ребята знают своё дело!</p>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/52.jpg" alt="Михаил" class="author-avatar">
+                        <div>
+                            <h4>Михаил Смирнов</h4>
+                            <p style="color: var(--text-gray);">Клиент</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФОРМА ЗАПИСИ -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <h2>Запишись онлайн</h2>
+            <p>Выберите удобное время и мастера, а мы подтвердим запись в течение 15 минут</p>
+            <form class="booking-form" id="bookingForm">
+                <input type="text" placeholder="Ваше имя" required>
+                <input type="tel" placeholder="Номер телефона" required>
+                <select required>
+                    <option value="" disabled selected>Выберите услугу</option>
+                    <option>Мужская стрижка</option>
+                    <option>Бритье опасной бритвой</option>
+                    <option>Моделирование бороды</option>
+                    <option>Королевский набор</option>
+                </select>
+                <select required>
+                    <option value="" disabled selected>Выберите мастера</option>
+                    <option>Алексей Соколов</option>
+                    <option>Дмитрий Иванов</option>
+                    <option>Михаил Петров</option>
+                    <option>Артем Сидоров</option>
+                </select>
+                <input type="date" required>
+                <input type="time" required>
+                <button type="submit" class="btn btn-primary">Записаться</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- КОНТАКТЫ -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="section-subtitle">СВЯЖИТЕСЬ С НАМИ</span>
+                    <h2>Контакты</h2>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Адрес</h4>
+                            <p>г. Москва, ул. Тверская, д. 15</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Телефон</h4>
+                            <p>+7 (999) 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <h4>Email</h4>
+                            <p>info@barbershop.ru</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Часы работы</h4>
+                            <p>Ежедневно: 10:00 — 22:00</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-map">
+                    <!-- Здесь можно вставить код карты от Яндекс или Google -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.372949032597!2d37.61525731590119!3d55.75675798055554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x46b54a5a738fa419%3A0x7c9dc6be3b1b1b1b!2z0JzQvtGB0LrQstCwLCDQoNC-0YHRgdC40Y8!5e0!3m2!1sru!2sru!4v1620000000000!5m2!1sru!2sru" width="100%" height="100%" style="border:0; border-radius: 8px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ПОДВАЛ -->
+    <footer>
+        <div class="container">
+            <a href="#" class="logo">БАРБЕР<span>ШОП</span></a>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p>© 2025 Барбершоп. Все права защищены.</p>
+            <p style="margin-top: 10px
